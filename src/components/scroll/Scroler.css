@@ -1,0 +1,100 @@
+
+.scroller {
+  width: 100%;
+  overflow: hidden;
+  background: #f4f43a;
+  padding: 23px 0;
+  position: relative;
+}
+
+/* MOVING TRACK */
+
+.scroller-track {
+  display: flex;
+  width: max-content;
+  animation: scrollerMove 35s linear infinite;
+  will-change: transform;
+}
+
+/* DUPLICATE GROUPS */
+
+.scroller-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* TEXT ITEMS */
+
+.scroller-item {
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  padding-right: 65px;
+
+  white-space: nowrap;
+
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: clamp(15px, 1.6vw, 21px);
+  font-weight: 850;
+  letter-spacing: 3px;
+
+  color: #171717;
+}
+
+/* STAR */
+
+.scroller-star {
+  color: #7952a5;
+  font-size: 27px;
+  line-height: 1;
+  transition: transform 0.4s ease;
+}
+
+.scroller-item:hover .scroller-star {
+  transform: rotate(90deg);
+}
+
+/* PAUSE ON HOVER */
+
+.scroller:hover .scroller-track {
+  animation-play-state: paused;
+}
+
+/* INFINITE ANIMATION */
+
+@keyframes scrollerMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .scroller {
+    padding: 19px 0;
+  }
+
+  .scroller-item {
+    gap: 35px;
+    padding-right: 35px;
+    letter-spacing: 2px;
+  }
+
+  .scroller-star {
+    font-size: 21px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,395 @@
+
+.about-section {
+  background: #dac8f3;
+  color: #20172d;
+  padding: 110px 6%;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+}
+
+.about-container {
+  max-width: 1280px;
+  margin: auto;
+}
+
+.about-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(32, 23, 45, 0.18);
+  padding-bottom: 18px;
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #624783;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-dot {
+  height: 8px;
+  width: 8px;
+  background: #7952a5;
+  border-radius: 50%;
+}
+
+.about-index {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.55;
+}
+
+/* Hero */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 0.5fr;
+  align-items: end;
+  gap: 50px;
+  padding: 75px 0 85px;
+}
+
+.about-hero h2 {
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1.03;
+  letter-spacing: -5px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.about-hero h2 span {
+  color: #7952a5;
+}
+
+.about-intro {
+  max-width: 280px;
+  padding-bottom: 8px;
+}
+
+.about-intro-mark {
+  display: block;
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.about-intro p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #554765;
+  margin: 0;
+}
+
+/* Main content */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+  padding: 55px 0 100px;
+  border-top: 1px solid rgba(32, 23, 45, 0.18);
+}
+
+.about-visual {
+  position: relative;
+  min-height: 420px;
+  background: #21182c;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.about-visual::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #7952a5;
+  filter: blur(100px);
+  opacity: 0.55;
+  border-radius: 50%;
+}
+
+.about-visual-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+
+.orbit-one {
+  width: 300px;
+  height: 180px;
+}
+
+.orbit-two {
+  width: 180px;
+  height: 300px;
+}
+
+.about-visual-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.about-symbol {
+  display: block;
+  font-size: 130px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -12px;
+  color: #f7f3e8;
+}
+
+.about-symbol-caption {
+  display: block;
+  margin-top: 20px;
+  color: #c5afd9;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.visual-floating {
+  position: absolute;
+  z-index: 2;
+  color: #f4f43a;
+  font-size: 35px;
+}
+
+.floating-one {
+  top: 55px;
+  right: 60px;
+}
+
+.floating-two {
+  bottom: 65px;
+  left: 55px;
+  font-size: 25px;
+}
+
+.visual-coordinate {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  color: #c5afd9;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* Story */
+
+.about-small-heading {
+  color: #7952a5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-story h3 {
+  font-size: clamp(33px, 4vw, 47px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.about-story h3 span {
+  color: #7952a5;
+}
+
+.about-story p {
+  color: #625471;
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 16px;
+}
+
+.about-link {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 15px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #7952a5;
+  text-decoration: none;
+  color: #20172d;
+  font-size: 12px;
+  font-weight: 800;
+  transition: gap 0.25s;
+}
+
+.about-link:hover {
+  gap: 29px;
+}
+
+/* Values */
+
+.about-values-heading {
+  margin-bottom: 28px;
+}
+
+.about-values-heading h3 {
+  font-size: 34px;
+  letter-spacing: -1.5px;
+  margin: 12px 0 0;
+}
+
+.about-values {
+  border-top: 1px solid rgba(32, 23, 45, 0.2);
+}
+
+.about-value-card {
+  display: grid;
+  grid-template-columns: 65px 1fr 30px;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 5px;
+  border-bottom: 1px solid rgba(32, 23, 45, 0.2);
+  transition: padding 0.3s ease;
+}
+
+.about-value-card:hover {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.value-number {
+  color: #7952a5;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.about-value-card h4 {
+  font-size: 18px;
+  margin: 0 0 7px;
+  letter-spacing: -0.5px;
+}
+
+.about-value-card p {
+  color: #625471;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.value-arrow {
+  font-size: 20px;
+  transition: transform 0.3s;
+}
+
+.about-value-card:hover .value-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* Closing */
+
+.about-closing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 75px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(32, 23, 45, 0.2);
+}
+
+.about-closing > span {
+  color: #7952a5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.about-closing p {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.about-closing a {
+  color: #7952a5;
+  text-decoration: none;
+}
+
+.about-closing a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-intro {
+    max-width: 450px;
+  }
+
+  .about-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 650px) {
+  .about-section {
+    padding: 75px 5%;
+  }
+
+  .about-index {
+    font-size: 8px;
+  }
+
+  .about-hero {
+    padding: 55px 0;
+  }
+
+  .about-hero h2 {
+    font-size: 48px;
+    letter-spacing: -2.8px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 0 65px;
+  }
+
+  .about-visual {
+    min-height: 330px;
+  }
+
+  .about-symbol {
+    font-size: 105px;
+  }
+
+  .about-values-heading h3 {
+    font-size: 28px;
+  }
+
+  .about-value-card {
+    grid-template-columns: 35px 1fr 20px;
+    gap: 10px;
+  }
+
+  .about-value-card h4 {
+    font-size: 15px;
+  }
+
+  .about-value-card p {
+    font-size: 11px;
+  }
+
+  .about-closing {
+    margin-top: 50px;
+  }
+}
