@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./Contact.css";
 
-const API_URL = "http://localhost:5000/api/contact";
+const API_URL = "https://codevexa-backend.onrender.com/api/contact";
 
 const initialForm = {
   name: "",
