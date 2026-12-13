@@ -2,32 +2,39 @@
 import { useState } from "react";
 import "./Contact.css";
 
+const API_URL = "http://localhost:5000/api/contact";
+
 const initialForm = {
   name: "",
   email: "",
   project: "",
   budget: "",
-  message: ""
+  message: "",
 };
 
 function Contact() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({
       ...form,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
 
     setStatus("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Frontend validation
-    if (!form.name.trim() || !form.email.trim() || !form.project || !form.message.trim()) {
+    if (
+      !form.name.trim() ||
+      !form.email.trim() ||
+      !form.project ||
+      !form.message.trim()
+    ) {
       setStatus("Please complete all required fields.");
       return;
     }
@@ -39,11 +46,37 @@ function Contact() {
       return;
     }
 
-    // Backend integration will be added later.
-    console.log("Project inquiry:", form);
+    try {
+      setLoading(true);
+      setStatus("");
 
-    setStatus("Your inquiry is ready! Backend connection coming soon.");
-    setForm(initialForm);
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to send inquiry.");
+      }
+
+      setStatus("Your inquiry has been sent successfully!");
+      setForm(initialForm);
+
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      setStatus(
+        error.message || "Something went wrong. Please try again."
+      );
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -72,7 +105,9 @@ function Contact() {
             <div className="contact-orbit">C.</div>
 
             <div>
-              <span className="contact-small-label">YOUR NEXT BIG MOVE</span>
+              <span className="contact-small-label">
+                YOUR NEXT BIG MOVE
+              </span>
               <p>Starts with a conversation.</p>
             </div>
           </div>
@@ -113,7 +148,10 @@ function Contact() {
             </div>
 
             <div className="contact-field">
-              <label htmlFor="contact-project">WHAT DO YOU NEED? *</label>
+              <label htmlFor="contact-project">
+                WHAT DO YOU NEED? *
+              </label>
+
               <select
                 id="contact-project"
                 name="project"
@@ -124,7 +162,9 @@ function Contact() {
                 <option value="">Select project type</option>
                 <option value="Website Development">Website Development</option>
                 <option value="E-commerce">E-commerce</option>
-                <option value="SaaS / Web Application">SaaS / Web Application</option>
+                <option value="SaaS / Web Application">
+                  SaaS / Web Application
+                </option>
                 <option value="AI & Automation">AI & Automation</option>
                 <option value="Custom Software">Custom Software</option>
                 <option value="Data Solutions">Data Solutions</option>
@@ -134,6 +174,7 @@ function Contact() {
 
             <div className="contact-field">
               <label htmlFor="contact-budget">ESTIMATED BUDGET</label>
+
               <select
                 id="contact-budget"
                 name="budget"
@@ -151,7 +192,10 @@ function Contact() {
             </div>
 
             <div className="contact-field">
-              <label htmlFor="contact-message">TELL US ABOUT YOUR IDEA *</label>
+              <label htmlFor="contact-message">
+                TELL US ABOUT YOUR IDEA *
+              </label>
+
               <textarea
                 id="contact-message"
                 name="message"
@@ -169,13 +213,19 @@ function Contact() {
               </p>
             )}
 
-            <button type="submit" className="contact-submit">
-              Send project inquiry <span>↗</span>
+            <button
+              type="submit"
+              className="contact-submit"
+              disabled={loading}
+            >
+              {loading ? "Sending..." : "Send project inquiry"}
+              <span>↗</span>
             </button>
 
             <p className="contact-privacy">
               Your information will only be used to respond to your inquiry.
             </p>
+
           </form>
         </div>
 

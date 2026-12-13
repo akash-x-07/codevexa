@@ -1,3 +1,4 @@
+
 /* =========================================
    HERO SECTION
 ========================================= */
@@ -52,8 +53,9 @@
 /* HEADING */
 
 .hero-content h1 {
+  width: 100%;
   max-width: 1100px;
-  font-size: clamp(48px, 7.5vw, 100px);
+  font-size: clamp(52px, 7.5vw, 100px);
   font-weight: 850;
   line-height: 1.08;
   letter-spacing: -5px;
@@ -116,10 +118,10 @@
 }
 
 .hero-btn-primary:hover {
-  background: #f4f43a;
-  color: #171717;
-  border-color: #f4f43a;
-  transform: translateY(-4px);
+  background: #292929;
+  color: #fff;
+  border-color: #292929;
+  transform: translateY(-3px);
 }
 
 .hero-btn-secondary {
@@ -129,9 +131,10 @@
 }
 
 .hero-btn-secondary:hover {
-  background: #dac8f3;
-  border-color: #dac8f3;
-  transform: translateY(-4px);
+  background: #e9e3d6;
+  color: #171717;
+  border-color: #b5ad9e;
+  transform: translateY(-3px);
 }
 
 .hero-btn-primary span,
@@ -226,14 +229,15 @@
   }
 
   .hero-content h1 {
-    font-size: clamp(48px, 8vw, 72px);
-    line-height: 1.12;
+    font-size: clamp(46px, 7.5vw, 68px);
+    line-height: 1.13;
     letter-spacing: -3px;
   }
 
   .hero-content p {
     max-width: 570px;
     font-size: 15px;
+    line-height: 1.8;
     margin-top: 25px;
   }
 
@@ -266,19 +270,20 @@
 @media (max-width: 600px) {
   .hero-box {
     min-height: calc(100svh - 70px);
-    padding: 55px 22px 30px;
+    padding: 45px 22px 28px;
   }
 
   .hero-content {
     min-height: auto;
-    padding: 35px 0 65px;
+    padding: 38px 0 65px;
   }
 
   .hero-label {
     gap: 8px;
     font-size: 9px;
-    letter-spacing: 1.2px;
-    margin-bottom: 24px;
+    letter-spacing: 1.1px;
+    line-height: 1.5;
+    margin-bottom: 25px;
     text-align: center;
   }
 
@@ -290,9 +295,10 @@
   .hero-content h1 {
     width: 100%;
     max-width: 480px;
-    font-size: clamp(37px, 9.5vw, 54px);
-    line-height: 1.16;
-    letter-spacing: -2.3px;
+    font-size: clamp(36px, 8.5vw, 49px);
+    line-height: 1.19;
+    letter-spacing: -2px;
+    font-weight: 850;
   }
 
   .hero-content h1 span {
@@ -300,10 +306,13 @@
   }
 
   .hero-content p {
-    max-width: 420px;
-    font-size: 13px;
+    width: 100%;
+    max-width: 410px;
+    font-size: 14px;
     line-height: 1.8;
     margin-top: 22px;
+    padding: 0 5px;
+    box-sizing: border-box;
   }
 
   .hero-buttons {
@@ -316,7 +325,7 @@
   .hero-btn-primary,
   .hero-btn-secondary {
     width: 100%;
-    max-width: 300px;
+    max-width: 310px;
     min-width: 0;
     height: 53px;
     font-size: 13px;
@@ -324,15 +333,17 @@
 
   .hero-bottom {
     bottom: 0;
+    left: 0;
+    width: 100%;
     font-size: 7px;
     letter-spacing: 0.6px;
-    gap: 12px;
+    gap: 10px;
   }
 
   .hero-decoration {
     top: 0;
     right: 1%;
-    font-size: 34px;
+    font-size: 32px;
   }
 }
 
@@ -342,25 +353,25 @@
 
 @media (max-width: 400px) {
   .hero-box {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding: 38px 18px 25px;
   }
 
   .hero-content {
-    padding-top: 38px;
+    padding-top: 40px;
     padding-bottom: 72px;
   }
 
   .hero-label {
     font-size: 8px;
-    letter-spacing: 0.9px;
+    letter-spacing: 0.85px;
     gap: 7px;
+    margin-bottom: 23px;
   }
 
   .hero-content h1 {
-    font-size: clamp(34px, 9.3vw, 38px);
-    line-height: 1.2;
-    letter-spacing: -1.8px;
+    font-size: clamp(33px, 8.8vw, 37px);
+    line-height: 1.22;
+    letter-spacing: -1.6px;
   }
 
   .hero-content h1 span {
@@ -368,15 +379,15 @@
   }
 
   .hero-content p {
-    font-size: 12px;
-    line-height: 1.75;
+    font-size: 13px;
+    line-height: 1.8;
     margin-top: 19px;
   }
 
   .hero-btn-primary,
   .hero-btn-secondary {
-    max-width: 280px;
-    height: 50px;
+    max-width: 290px;
+    height: 51px;
     font-size: 12px;
   }
 
@@ -385,11 +396,11 @@
     align-items: center;
     text-align: center;
     gap: 8px;
-    font-size: 6.5px;
+    font-size: 7px;
   }
 
   .hero-decoration {
-    font-size: 28px;
+    font-size: 27px;
   }
 }
 
@@ -405,20 +416,28 @@
 
   .hero-label {
     font-size: 7px;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.65px;
   }
 
   .hero-content h1 {
-    font-size: 32px;
-    letter-spacing: -1.5px;
+    font-size: 31px;
+    line-height: 1.23;
+    letter-spacing: -1.3px;
   }
 
   .hero-content p {
-    font-size: 11px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    max-width: 270px;
+    height: 49px;
   }
 
   .hero-decoration {
-    font-size: 24px;
+    font-size: 23px;
   }
 }
 

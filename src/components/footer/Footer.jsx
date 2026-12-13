@@ -48,12 +48,12 @@ const Footer = () => {
     },
     {
       name: "YouTube",
-      url: "https://www.youtube.com/",
+      url: "https://youtube.com/@codevexaa?si=ZGqwCpJjy7PEKmwv",
       icon: <FaYoutube />,
     },
     {
       name: "Facebook",
-      url: "https://www.facebook.com/",
+      url: "https://www.facebook.com/profile.php?id=61594260630254",
       icon: <FaFacebookF />,
     },
   ];
