@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import "./Templates.css";
+import "./Demo.css";
 
 const templates = [
   {

@@ -460,3 +460,11 @@
     display: none;
   }
 }
+.header {
+  position: sticky;
+  top: 0;
+}
+
+.nav-links > a.active-link {
+  color: #171518;
+}

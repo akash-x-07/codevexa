@@ -1,30 +1,32 @@
-import About from "./components/about/About";
-import Contact from "./components/contact/Contact";
-import Content from "./components/content/Content";
-import FAQ from "./components/faq/FAQ";
-import Footer from "./components/footer/Footer";
-import Hero from "./components/hero/Hero";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/navbar/Navbar";
-import Process from "./components/process/Process";
-import Scroler from "./components/scroll/Scroler";
-import Templates from "./components/template/Templates";
-import WhyUs from "./components/whyus/WhyUs";
+import Footer from "./components/footer/Footer";
+
+import Home from "./pages/home/Home";
+import About from "./pages/about/About";
+import Services from "./components/services/Content";
+import Templates from "./pages/templates/Templates";
+import Work from "./pages/work/Work";
+
+import "./App.css";
 
 const App = () => {
-  return(
-    <div>
+  return (
+    <BrowserRouter>
       <Navbar />
-      <Hero />
-      <Scroler />
-      <Content />
-      <Templates />
-      <About />
-      <Process />
-      <WhyUs />
-      <FAQ />
-      <Contact />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/templates" element={<Templates />} />
+        <Route path="/work" element={<Work />} />
+      </Routes>
+
       <Footer />
-    </div>
+    </BrowserRouter>
   );
-}
-export default App
+};
+
+export default App;
